@@ -20,7 +20,9 @@
     "locale",
     "docs",
     "README.md",
-    "icon.svg"
+    "icon.svg",
+    "LICENSE",
+    "README.zh-CN.md"
   ],
   "engines": {
     "dsh": "^0.3.0-rc.2"

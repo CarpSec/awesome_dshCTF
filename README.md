@@ -2,6 +2,8 @@
 
 A CTF-mode plugin (bundle) for [DeepSeek Harness](https://github.com/deepseek-ai/DeepSeek-Harness).
 
+English | [简体中文](README.zh-CN.md)
+
 This local bundle adds a CTF-mode workspace to the DSH Web UI.
 
 ## Use
