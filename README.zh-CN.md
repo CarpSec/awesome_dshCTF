@@ -4,7 +4,7 @@
 
 [English](README.md) | 简体中文
 
-本插件为 DSH Web UI 增加一个 CTF 模式工作区。
+本插件为 DSH 桌面端增加一个 CTF 模式工作区。
 
 ## 使用
 
