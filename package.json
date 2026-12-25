@@ -1,0 +1,60 @@
+{
+  "name": "@local/dsh-ctf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CTF mode for DeepSeek Harness: managed theory/CTF sessions, report generation, and a scoped workspace navigator.",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "README.md",
+    "icon.svg"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "license": "MIT",
+  "author": "CarpSec",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CarpSec/awesome_dshCTF.git"
+  },
+  "homepage": "https://github.com/CarpSec/awesome_dshCTF#readme",
+  "bugs": {
+    "url": "https://github.com/CarpSec/awesome_dshCTF/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "ctf",
+    "plugin",
+    "writeup"
+  ]
+}

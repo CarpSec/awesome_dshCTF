@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-ctf
+      name: '@local/dsh-ctf'

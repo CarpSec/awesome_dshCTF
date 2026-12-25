@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CTF 模式",
+    "description": "在 DSH 中管理理论题与实战题会话、本地验证 flag，并把已解题生成 Markdown、Word 和 PDF 总题解。"
+  }
+}
