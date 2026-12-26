@@ -7,6 +7,7 @@ window.__ModuleLoader__.load({
 
     const MODE_KEY = 'dsh-ctf-mode'
     const LAST_ROOT_KEY = 'dsh-ctf-last-root'
+    const PREV_SESSION_KEY = 'dsh-ctf-prev-session'
     const API_BASE = '/ctf-plugin/api'
     const CUSTOM_CATEGORY = '__ctf_custom__'
     const UNLISTED_CATEGORY = '__ctf_unlisted__'
@@ -164,6 +165,22 @@ window.__ModuleLoader__.load({
       }
     }
 
+    function mainViewSessionId() {
+      try {
+        const byId = runtimeCtx?.sessions?.list?.getSnapshot?.()?.byId ?? {}
+        const row = Object.values(byId).find(item => (item?.retainedBy?.mainView ?? 0) > 0)
+        return row?.id ?? null
+      } catch { return null }
+    }
+
+    function restorePreviousSession() {
+      try {
+        const previous = sessionStorage.getItem(PREV_SESSION_KEY)
+        sessionStorage.removeItem(PREV_SESSION_KEY)
+        if (previous && runtimeCtx?.uiWorkspace?.openSession) runtimeCtx.uiWorkspace.openSession(previous)
+      } catch { /* ignore */ }
+    }
+
     function openFreshCtfSession(workspaceIds) {
       try {
         const ids = workspaceIds ?? store.snapshot?.workspaceIds ?? {}
@@ -179,6 +196,8 @@ window.__ModuleLoader__.load({
 
     function enterMode() {
       try { sessionStorage.setItem(MODE_KEY, '1') } catch { /* ignore */ }
+      const previousSession = mainViewSessionId()
+      if (previousSession) { try { sessionStorage.setItem(PREV_SESSION_KEY, previousSession) } catch { /* ignore */ } }
       let reduceMotion = false
       try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches } catch { /* ignore */ }
       setStore({ active: true, splash: reduceMotion ? null : Date.now() })
@@ -200,6 +219,7 @@ window.__ModuleLoader__.load({
       try { sessionStorage.removeItem(MODE_KEY) } catch { /* ignore */ }
       uninstallCtfSidebar()
       setStore({ active: false, dialog: null, splash: null })
+      restorePreviousSession()
     }
 
     async function retryTheory() {
@@ -1886,7 +1906,7 @@ html[data-platform=darwin]:not([data-fullscreen]) .dsh-ctf-sidebar.is-collapsed 
 `
 
     return {
-      inject: ['slots', 'uiWorkspace', 'layout'],
+      inject: ['slots', 'uiWorkspace', 'layout', 'sessions'],
       apply(ctx) {
         runtimeCtx = ctx
         ctx.slots.inject('sidebar.footer.action', () => ctx.slots.register({
