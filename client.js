@@ -507,7 +507,7 @@ window.__ModuleLoader__.load({
       )
       if (!state.active) return null
       if (props?.collapsed) {
-        return h('aside', { className: 'dsh-ctf-sidebar is-collapsed' },
+        return h('aside', { className: 'dsh-ctf-sidebar is-collapsed', 'data-window-drag': true },
           h(Style),
           h('button', {
             type: 'button',
@@ -519,10 +519,10 @@ window.__ModuleLoader__.load({
       }
       return h('aside', { className: 'dsh-ctf-sidebar' },
         h(Style),
-        h('div', { className: 'dsh-ctf-sidebar-head' },
+        h('div', { className: 'dsh-ctf-sidebar-head', 'data-window-drag': true },
           h('div', null,
             h('div', { className: 'dsh-ctf-kicker' }, 'DSH · CTF MODE'),
-            h('div', { className: 'dsh-ctf-title' }, 'CTF 工作台'),
+            h('div', { className: 'dsh-ctf-title' }, 'oh-my-dsh-ctf'),
           ),
           h('span', { className: 'dsh-ctf-esc-hint' }, 'Esc 退出'),
         ),
@@ -1588,6 +1588,8 @@ window.__ModuleLoader__.load({
 .dsh-ctf-sidebar-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding:16px 14px 12px; border-bottom:1px solid var(--dsw-alias-border-l1); flex:0 0 auto; }
 .dsh-ctf-kicker { font-size:10px; letter-spacing:.12em; color:var(--dsw-alias-label-secondary); }
 .dsh-ctf-title { font-size:17px; line-height:1.5; font-weight:650; margin-top:3px; }
+html[data-platform=darwin]:not([data-fullscreen]) .dsh-ctf-sidebar-head { padding-top:calc(var(--dsh-frame-top-clearance, 48px) + 8px); }
+html[data-platform=darwin]:not([data-fullscreen]) .dsh-ctf-sidebar.is-collapsed { padding-top:calc(var(--dsh-frame-top-clearance, 48px) + 8px); }
 .dsh-ctf-esc-hint { margin-top:4px; padding:2px 7px; border:1px solid var(--dsw-alias-border-l1); border-radius:999px; font-size:10px; color:var(--dsw-alias-label-secondary); white-space:nowrap; }
 .dsh-ctf-sidebar-scroll { flex:1 1 auto; overflow-y:auto; padding:10px 10px 16px; }
 .dsh-ctf-sidebar-empty { padding:22px 16px; }

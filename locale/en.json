@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "CTF mode",
+    "title": "oh-my-dsh-ctf",
     "description": "A CTF workspace with managed theory and challenge sessions, local flag verification, and Markdown/Word/PDF write-up generation."
   }
 }
