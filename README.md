@@ -68,6 +68,8 @@ oh-my-dsh-ctf puts the whole loop into one workspace:
 2. In DeepSeek Harness open **Plugins → Add plugin**, choose the folder, and enable the bundle.
 3. Click **CTF 模式** in the sidebar footer. On first entry, pick the root directory that will hold `理论题/`, `CTF/`, and `最终题解wp/`.
 
+Entering CTF mode opens a blank new session in the **CTF** workspace, so the chat area is ready for you right away.
+
 To update later, `git pull` in the folder and reload the plugin.
 
 ## Usage

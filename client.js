@@ -164,6 +164,19 @@ window.__ModuleLoader__.load({
       }
     }
 
+    function openFreshCtfSession(workspaceIds) {
+      try {
+        const ids = workspaceIds ?? store.snapshot?.workspaceIds ?? {}
+        const target = ids.ctf || ids.theory || ids.report
+        if (!target) return false
+        runtimeCtx?.uiWorkspace?.startSession?.(target)
+        return true
+      } catch (error) {
+        console.error('[dsh-ctf] could not open a new session', error)
+        return false
+      }
+    }
+
     function enterMode() {
       try { sessionStorage.setItem(MODE_KEY, '1') } catch { /* ignore */ }
       let reduceMotion = false
@@ -175,7 +188,11 @@ window.__ModuleLoader__.load({
           openDialog({ type: 'init' })
           return
         }
-        if (!data.initialized) openDialog({ type: 'init' })
+        if (!data.initialized) {
+          openDialog({ type: 'init' })
+          return
+        }
+        openFreshCtfSession(data.workspaceIds)
       })
     }
 
@@ -813,6 +830,7 @@ window.__ModuleLoader__.load({
           acceptSnapshot(data)
           try { localStorage.setItem(LAST_ROOT_KEY, data.root || root) } catch { /* ignore */ }
           onClose()
+          openFreshCtfSession(data.workspaceIds)
         } catch (err) {
           setError(err?.message ?? String(err))
         } finally {
