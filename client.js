@@ -27,6 +27,7 @@ window.__ModuleLoader__.load({
       toasts: [],
       sound: (() => { try { return localStorage.getItem('dsh-ctf-sound') !== '0' } catch { return true } })(),
       filePanel: (() => { try { return sessionStorage.getItem('dsh-ctf-filepanel') === '1' } catch { return false } })(),
+      splash: null,
     }
 
     function setStore(patch) {
@@ -165,7 +166,9 @@ window.__ModuleLoader__.load({
 
     function enterMode() {
       try { sessionStorage.setItem(MODE_KEY, '1') } catch { /* ignore */ }
-      setStore({ active: true })
+      let reduceMotion = false
+      try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches } catch { /* ignore */ }
+      setStore({ active: true, splash: reduceMotion ? null : Date.now() })
       installCtfSidebar()
       void refreshState().then((data) => {
         if (!data) {
@@ -179,7 +182,7 @@ window.__ModuleLoader__.load({
     function exitMode() {
       try { sessionStorage.removeItem(MODE_KEY) } catch { /* ignore */ }
       uninstallCtfSidebar()
-      setStore({ active: false, dialog: null })
+      setStore({ active: false, dialog: null, splash: null })
     }
 
     async function retryTheory() {
@@ -1543,6 +1546,58 @@ window.__ModuleLoader__.load({
       }, '▤ 目录')
     }
 
+    function SplashFlagMark() {
+      return h('svg', { viewBox: '0 0 36 36', width: 88, height: 88, fill: 'none', 'aria-hidden': true },
+        h('defs', null,
+          h('linearGradient', { id: 'dshCtfSplashFlag', x1: '11', y1: '7', x2: '28', y2: '19', gradientUnits: 'userSpaceOnUse' },
+            h('stop', { stopColor: '#5EDDB7' }),
+            h('stop', { offset: '1', stopColor: '#28AD89' }),
+          ),
+          h('mask', { id: 'dshCtfSplashCut', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 36, height: 36 },
+            h('path', { d: 'M11 8.1h15.9l-2.8 4.35 2.8 4.35H11z', fill: '#fff' }),
+            h('path', { d: 'M15.4 12.4l2.25 2.3 4.2-4.5', stroke: '#000', strokeWidth: 2.3, strokeLinecap: 'round', strokeLinejoin: 'round' }),
+          ),
+        ),
+        h('path', { d: 'M10.4 7.2v21', stroke: '#7C9BE3', strokeWidth: 2.4, strokeLinecap: 'round' }),
+        h('path', { d: 'M10.4 8.1h15.9l-2.8 4.35 2.8 4.35H10.4z', fill: 'url(#dshCtfSplashFlag)', mask: 'url(#dshCtfSplashCut)' }),
+        h('circle', { cx: 10.4, cy: 29.4, r: 1.35, fill: '#7C9BE3' }),
+      )
+    }
+
+    function CtfSplash({ onDone }) {
+      const doneRef = useRef(onDone)
+      doneRef.current = onDone
+      useEffect(() => {
+        const timer = window.setTimeout(() => { try { doneRef.current?.() } catch { /* ignore */ } }, 2520)
+        return () => window.clearTimeout(timer)
+      }, [])
+      return h('div', {
+        className: 'dsh-ctf-splash',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-label': '正在进入 CTF 模式',
+        onClick: (event) => { event.stopPropagation(); onDone() },
+      },
+        h('div', { className: 'dsh-ctf-splash-aura', 'aria-hidden': true }),
+        h('div', { className: 'dsh-ctf-splash-scan', 'aria-hidden': true }),
+        h('div', { className: 'dsh-ctf-splash-stage' },
+          h('div', { className: 'dsh-ctf-splash-mark' }, h(SplashFlagMark)),
+          h('div', { className: 'dsh-ctf-splash-brand' }, 'oh-my-dsh-ctf'),
+          h('div', { className: 'dsh-ctf-splash-sub' }, 'DEEPSEEK HARNESS · CTF WORKSPACE'),
+          h('div', { className: 'dsh-ctf-splash-chips' },
+            ...['理论题', 'CTF 实战题', '最终题解wp'].map((label, index) => h('span', {
+              key: label,
+              className: 'dsh-ctf-splash-chip',
+              style: { animationDelay: `${0.66 + index * 0.16}s` },
+            }, label)),
+          ),
+          h('div', { className: 'dsh-ctf-splash-bar' }, h('i', null)),
+        ),
+        h('div', { className: 'dsh-ctf-splash-hint' }, '按任意键跳过'),
+        h('div', { className: 'dsh-ctf-splash-ver' }, 'v1.0.0'),
+      )
+    }
+
     function Overlay() {
       const state = useStoreState()
       let dialog = null
@@ -1578,6 +1633,7 @@ window.__ModuleLoader__.load({
           )),
         ),
         dialog,
+        state.splash ? h(CtfSplash, { key: state.splash, onDone: () => setStore({ splash: null }) }) : null,
       )
     }
 
@@ -1780,6 +1836,35 @@ html[data-platform=darwin]:not([data-fullscreen]) .dsh-ctf-sidebar.is-collapsed 
 .dsh-ctf-ftree-status.is-error { color:var(--dsw-alias-state-error-primary); border-color:color-mix(in srgb, var(--dsw-alias-state-error-primary) 45%, transparent); }
 .dsh-ctf-ftree-wp { flex:0 0 auto; padding:0 5px; border-radius:999px; background:color-mix(in srgb, var(--dsw-alias-state-success-primary) 16%, transparent); color:var(--dsw-alias-state-success-primary); font-size:9px; }
 .dsh-ctf-ftree-truncated { color:var(--dsw-alias-label-secondary); font-size:10px; padding-top:2px; padding-bottom:2px; }
+/* Entering CTF mode: a short, skippable title screen. */
+.dsh-ctf-splash { position:fixed; inset:0; z-index:2400; display:flex; align-items:center; justify-content:center; background:var(--dsw-alias-bg-base); color:var(--dsw-alias-label-primary); overflow:hidden; cursor:pointer; user-select:none; -webkit-app-region:no-drag; animation:dsh-ctf-splash-in .22s ease both, dsh-ctf-splash-out .42s ease 2.08s both; }
+.dsh-ctf-splash::after { content:""; position:absolute; inset:0; background-image:linear-gradient(color-mix(in srgb, var(--dsw-alias-border-l1) 55%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--dsw-alias-border-l1) 55%, transparent) 1px, transparent 1px); background-size:48px 48px; opacity:.3; -webkit-mask-image:radial-gradient(60% 60% at 50% 45%, #000 10%, transparent 75%); mask-image:radial-gradient(60% 60% at 50% 45%, #000 10%, transparent 75%); pointer-events:none; }
+.dsh-ctf-splash-aura { position:absolute; width:min(760px,90vw); height:min(760px,90vw); border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--dsw-alias-state-success-primary) 18%, transparent), transparent 65%); filter:blur(10px); opacity:0; animation:dsh-ctf-splash-aura 2.2s ease both; pointer-events:none; }
+.dsh-ctf-splash-scan { position:absolute; left:0; right:0; top:0; height:110px; background:linear-gradient(to bottom, transparent, color-mix(in srgb, var(--dsw-alias-state-success-primary) 12%, transparent), transparent); opacity:0; animation:dsh-ctf-splash-scan 1.7s ease-in-out .1s both; pointer-events:none; }
+.dsh-ctf-splash-stage { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:24px; }
+.dsh-ctf-splash-mark { display:flex; align-items:center; justify-content:center; }
+.dsh-ctf-splash-mark svg { width:88px; height:88px; animation:dsh-ctf-splash-mark .55s cubic-bezier(.2,.75,.25,1) both; }
+.dsh-ctf-splash-brand { margin-top:14px; font-size:26px; font-weight:650; letter-spacing:.08em; opacity:0; animation:dsh-ctf-splash-brand .7s cubic-bezier(.2,.7,.2,1) .1s both; }
+.dsh-ctf-splash-sub { margin-top:8px; font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:var(--dsw-alias-label-secondary); opacity:0; animation:dsh-ctf-splash-rise .5s ease .45s both; }
+.dsh-ctf-splash-chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:20px; }
+.dsh-ctf-splash-chip { display:inline-flex; align-items:center; height:26px; padding:0 12px; border:1px solid var(--dsw-alias-border-l2); border-radius:999px; background:color-mix(in srgb, var(--dsw-alias-bg-layer-2) 85%, transparent); color:var(--dsw-alias-label-secondary); font-size:11px; opacity:0; animation:dsh-ctf-splash-rise .45s ease both; }
+.dsh-ctf-splash-chip:nth-child(1) { border-color:color-mix(in srgb, var(--dsw-alias-state-business-primary) 40%, transparent); color:var(--dsw-alias-state-business-primary); }
+.dsh-ctf-splash-chip:nth-child(2) { border-color:color-mix(in srgb, var(--dsw-alias-state-success-primary) 45%, transparent); color:var(--dsw-alias-state-success-primary); }
+.dsh-ctf-splash-chip:nth-child(3) { border-color:color-mix(in srgb, var(--dsw-alias-state-warn-primary) 45%, transparent); color:var(--dsw-alias-state-warn-primary); }
+.dsh-ctf-splash-bar { margin-top:22px; width:220px; height:2px; border-radius:2px; background:color-mix(in srgb, var(--dsw-alias-border-l1) 70%, transparent); overflow:hidden; }
+.dsh-ctf-splash-bar i { display:block; width:100%; height:100%; background:linear-gradient(90deg, var(--dsw-alias-state-business-primary), var(--dsw-alias-state-success-primary)); transform-origin:0 50%; transform:scaleX(0); animation:dsh-ctf-splash-bar 1.5s cubic-bezier(.25,.7,.25,1) .55s both; }
+.dsh-ctf-splash-hint { position:absolute; bottom:28px; left:0; right:0; text-align:center; font-size:10px; letter-spacing:.16em; color:var(--dsw-alias-label-tertiary); opacity:0; animation:dsh-ctf-splash-rise .4s ease .9s both; }
+.dsh-ctf-splash-ver { position:absolute; top:22px; right:26px; font-size:9px; letter-spacing:.16em; color:var(--dsw-alias-label-tertiary); opacity:0; animation:dsh-ctf-splash-rise .4s ease .9s both; }
+@keyframes dsh-ctf-splash-in { from { opacity:0 } to { opacity:1 } }
+@keyframes dsh-ctf-splash-out { from { opacity:1 } to { opacity:0 } }
+@keyframes dsh-ctf-splash-aura { 0% { opacity:0; transform:scale(.72) } 40% { opacity:1 } 100% { opacity:.55; transform:scale(1.04) } }
+@keyframes dsh-ctf-splash-mark { 0% { opacity:0; transform:translateY(12px) scale(.84) } 100% { opacity:1; transform:none } }
+@keyframes dsh-ctf-splash-brand { 0% { opacity:0; letter-spacing:.3em; transform:translateY(4px) } 100% { opacity:1; letter-spacing:.08em; transform:none } }
+@keyframes dsh-ctf-splash-rise { 0% { opacity:0; transform:translateY(6px) } 100% { opacity:1; transform:none } }
+@keyframes dsh-ctf-splash-bar { 0% { transform:scaleX(0) } 60% { transform:scaleX(.7) } 100% { transform:scaleX(1) } }
+@keyframes dsh-ctf-splash-scan { 0% { transform:translateY(-120px); opacity:0 } 20% { opacity:1 } 80% { opacity:.6 } 100% { transform:translateY(100vh); opacity:0 } }
+@media (prefers-reduced-motion: reduce) { .dsh-ctf-splash { animation:none } .dsh-ctf-splash * { animation:none !important; opacity:1 !important; transform:none !important } }
+
 `
 
     return {
@@ -1822,6 +1907,12 @@ html[data-platform=darwin]:not([data-fullscreen]) .dsh-ctf-sidebar.is-collapsed 
 
         ctx.effect(() => {
           const onKeyDown = (event) => {
+            if (store.splash) {
+              event.preventDefault()
+              event.stopPropagation()
+              setStore({ splash: null })
+              return
+            }
             if (event.key !== 'Escape' || event.metaKey || event.ctrlKey || event.altKey) return
             if (store.dialog) {
               event.preventDefault()
