@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="icon.svg" width="96" height="96" alt="awesome_dshCTF icon">
+  <img src="icon.svg" width="96" height="96" alt="oh-my-dsh-ctf icon">
 </p>
 
-<h1 align="center">awesome_dshCTF</h1>
+<h1 align="center">oh-my-dsh-ctf</h1>
 
 <p align="center">
   <strong>Turn a CTF contest into a stateful workflow inside DeepSeek Harness.</strong><br>
@@ -13,7 +13,7 @@
   <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="DeepSeek Harness plugin" src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-4f8ff7"></a>
   <img alt="version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-2ea44f">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
-  <a href="https://github.com/CarpSec/awesome_dshCTF/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/CarpSec/awesome_dshCTF"></a>
+  <a href="https://github.com/CarpSec/oh-my-dsh-ctf/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/CarpSec/oh-my-dsh-ctf"></a>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 A contest is more than a pile of questions — it is a pipeline: log in, read the challenges, download attachments, dispatch solvers, chase flags, record what was confirmed, and turn the whole thing into write-ups. Most of that is bookkeeping, and bookkeeping is exactly what an LLM should not be trusted with alone.
 
-awesome_dshCTF puts the whole loop into one workspace:
+oh-my-dsh-ctf puts the whole loop into one workspace:
 
 - **The LLM explores; the Host keeps the books.** Agents find flags and reason through answers. The Host owns state, permissions, confidence thresholds and directory boundaries.
 - **One challenge, one isolated unit.** Its own folder, its own solver session, its own status, its own evidence.
@@ -62,7 +62,7 @@ awesome_dshCTF puts the whole loop into one workspace:
 1. Clone or download this repository, keeping the folder intact:
 
    ```bash
-   git clone https://github.com/CarpSec/awesome_dshCTF.git
+   git clone https://github.com/CarpSec/oh-my-dsh-ctf.git
    ```
 
 2. In DeepSeek Harness open **Plugins → Add plugin**, choose the folder, and enable the bundle.

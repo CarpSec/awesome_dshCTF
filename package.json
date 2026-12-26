@@ -46,11 +46,11 @@
   "author": "CarpSec",
   "repository": {
     "type": "git",
-    "url": "https://github.com/CarpSec/awesome_dshCTF.git"
+    "url": "https://github.com/CarpSec/oh-my-dsh-ctf.git"
   },
-  "homepage": "https://github.com/CarpSec/awesome_dshCTF#readme",
+  "homepage": "https://github.com/CarpSec/oh-my-dsh-ctf#readme",
   "bugs": {
-    "url": "https://github.com/CarpSec/awesome_dshCTF/issues"
+    "url": "https://github.com/CarpSec/oh-my-dsh-ctf/issues"
   },
   "keywords": [
     "dsh",

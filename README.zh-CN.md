@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="icon.svg" width="96" height="96" alt="awesome_dshCTF 图标">
+  <img src="icon.svg" width="96" height="96" alt="oh-my-dsh-ctf 图标">
 </p>
 
-<h1 align="center">awesome_dshCTF</h1>
+<h1 align="center">oh-my-dsh-ctf</h1>
 
 <p align="center">
   <strong>把一场 CTF 比赛，变成 DeepSeek Harness 里一条有状态的工作流。</strong><br>
@@ -13,7 +13,7 @@
   <a href="https://github.com/deepseek-ai/deepseek-harness"><img alt="DeepSeek Harness 插件" src="https://img.shields.io/badge/DeepSeek%20Harness-plugin-4f8ff7"></a>
   <img alt="版本 1.0.0" src="https://img.shields.io/badge/version-1.0.0-2ea44f">
   <a href="LICENSE"><img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-2ea44f"></a>
-  <a href="https://github.com/CarpSec/awesome_dshCTF/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/CarpSec/awesome_dshCTF"></a>
+  <a href="https://github.com/CarpSec/oh-my-dsh-ctf/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/CarpSec/oh-my-dsh-ctf"></a>
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 一场比赛不只是一堆题目，它是一条流水线：登录平台、读题、下载附件、派发解题会话、追 flag、记录哪些已经确认、最后整理成题解。其中大部分是“记账”，而记账恰恰是最不该单独交给 LLM 的事情。
 
-awesome_dshCTF 把整条链路放进一个工作区：
+oh-my-dsh-ctf 把整条链路放进一个工作区：
 
 - **LLM 负责探索，Host 负责记账。** 找 flag、推理答案的是智能体；状态、权限、置信度阈值和目录边界由 Host 掌管。
 - **一道题就是一个隔离单元。** 自己的目录、自己的解题会话、自己的状态、自己的证据。
@@ -62,7 +62,7 @@ awesome_dshCTF 把整条链路放进一个工作区：
 1. 克隆或下载本仓库，保持文件夹完整：
 
    ```bash
-   git clone https://github.com/CarpSec/awesome_dshCTF.git
+   git clone https://github.com/CarpSec/oh-my-dsh-ctf.git
    ```
 
 2. 在 DeepSeek Harness 中打开 **插件 → 添加插件**，选择这个文件夹，然后启用 bundle。
